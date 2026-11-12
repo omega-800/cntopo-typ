@@ -51,6 +51,7 @@
       user: user,
       // laptop: laptop,
       server: server,
+      mobile: mobile,
       // misc
       cloud: cloud,
       lock: lock,

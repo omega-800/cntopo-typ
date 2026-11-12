@@ -213,3 +213,85 @@
     draw-lbl(label, label-pos, sx, sy)
   })
 }
+
+
+/// Mobile phone
+///
+/// ```example
+/// #cetz.canvas({
+///   mobile(label: "beep boop")
+/// })
+/// ```
+#let mobile(
+  /// The position (and size)
+  /// -> (x, y) | (x, y), (w, h)
+  ..pos,
+  /// Icon outer stroke
+  /// -> stroke
+  stroke: stroke-def,
+  /// Icon main fill
+  /// -> paint
+  fill: fill-def,
+  /// Icon inner stroke
+  /// -> stroke | auto
+  stroke-inner: auto,
+  /// Icon inner fill
+  /// -> paint | auto
+  fill-inner: auto,
+  /// Not implemented yet
+  /// -> bool
+  flat: true,
+  /// Label
+  /// -> str | content | none
+  label: none,
+  /// Label position
+  /// -> alignment
+  label-pos: bottom,
+) = {
+  let ((x, y), (sx, sy)) = resolve-pos(pos.pos(), ratios.server)
+  let (stroke-i, fill-i) = resolve-style(stroke, fill, stroke-inner, fill-inner)
+
+  let rt = cetz.draw.rect.with(
+    stroke: stroke,
+    fill: fill,
+  )
+  cetz.draw.group({
+    cetz.draw.set-origin((x, y))
+    rt(
+      (-sx, sy * 0.8),
+      (sx, sy),
+      radius: (
+        // TODO: relative
+        north-east: 5pt,
+        north-west: 5pt,
+      ),
+    )
+    cetz.draw.circle(
+      (0, sy * 0.9),
+      radius: (sx * 0.05, sy * 0.025),
+      stroke: stroke,
+      fill: stroke-to-paint(stroke),
+    )
+    rt(
+      (sx, -sy * 0.75),
+      (-sx, sy * 0.8),
+      fill: fill-i
+    )
+    rt(
+      (-sx, -sy),
+      (sx, -sy * 0.75),
+      radius: (
+        // TODO: relative
+        south-east: 5pt,
+        south-west: 5pt,
+      ),
+    )
+    rt(
+      (sx*.5, -sy * 0.9),
+      (-sx*.5, -sy * 0.85),
+      // TODO: relative
+      radius: 1pt
+    )
+    draw-lbl(label, label-pos, sx, sy)
+  })
+}
