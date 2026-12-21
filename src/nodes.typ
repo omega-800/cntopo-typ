@@ -234,7 +234,8 @@
         eval-class(c)
       } else if c != none {
         cetz.draw.content(
-          (0, 0),
+          (0, -sy / 8),
+          anchor: "base",
           text(fill: fill-i, weight: "bold", c),
         )
       }

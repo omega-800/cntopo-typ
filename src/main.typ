@@ -154,7 +154,10 @@
         let (xr, yr) = if k in ratios {
           ratios.at(k)
         } else { (1, 1) }
-        let (xs, ys) = node.size.map(i => i / 2 + extrude)
+        let size = if type(node.size) == array {
+          node.size
+        } else { (node.size, node.size) }
+        let (xs, ys) = size.map(i => i / 2 + extrude)
         v(
           (0, 0),
           // node.pos.uv,
