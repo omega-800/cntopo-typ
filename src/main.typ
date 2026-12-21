@@ -56,6 +56,7 @@
       cloud: cloud,
       lock: lock,
       key: key,
+      cert: cert,
     )
 )
 

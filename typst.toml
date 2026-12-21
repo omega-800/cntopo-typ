@@ -1,6 +1,6 @@
 [package]
 name = "cntopo"
-version = "0.1.0"
+version = "0.2.0"
 authors = [ "Georgiy Shevoroshkin <gshevoroshkin@proton.me>" ]
 license = "MIT"
 description = "Computer network topology icons for cetz or fletcher"
@@ -8,5 +8,5 @@ repository = "https://github.com/omega-800/cntopo-typ.git"
 categories = [ "visualization" ]
 keywords = [ "network", "graph", "topology", "diagram", "computer", "router" ]
 entrypoint = "src/main.typ"
-compiler = "0.14.0"
+compiler = "0.15.0"
 exclude = [ "examples", ".github", "docs", "flake.nix", "flake.lock", "TODO.md", ".envrc" ]

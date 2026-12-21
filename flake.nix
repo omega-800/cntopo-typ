@@ -35,9 +35,10 @@
         pkgs:
         let
           inherit (pkgs.lib.fileset) toSource unions;
+          info = pkgs.lib.fromToml ./typst.toml;
           tcntop = pkgs.buildTypstPackage {
-            pname = "cntopo";
-            version = "0.1.0";
+            inherit (info) version;
+            pname = info.name;
             src = toSource {
               root = ./.;
               fileset = unions [
