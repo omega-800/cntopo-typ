@@ -24,7 +24,9 @@
   /// Icon inner fill
   /// -> paint | auto
   fill-inner: auto,
-  /// Not implemented yet
+  /// Whether the icon should be flat or 3d.
+  ///
+  /// 3d is not implemented yet; this icon renders flat regardless.
   /// -> bool
   flat: true,
   /// Label
@@ -35,12 +37,7 @@
   label-pos: bottom,
 ) = {
   let ((x, y), (sx, sy)) = resolve-pos(pos.pos(), ratios.monitor)
-  let (stroke-i, fill-i) = resolve-style(stroke, fill, stroke-inner, fill-inner)
 
-  let rt = cetz.draw.rect.with(
-    stroke: stroke,
-    fill: fill,
-  )
   let crc = cetz.draw.circle.with(
     stroke: stroke,
     fill: fill,
@@ -86,7 +83,9 @@
   /// Icon inner fill
   /// -> paint | auto
   fill-inner: auto,
-  /// Not implemented yet
+  /// Whether the icon should be flat or 3d.
+  ///
+  /// 3d is not implemented yet; this icon renders flat regardless.
   /// -> bool
   flat: true,
   /// Label
@@ -97,13 +96,9 @@
   label-pos: bottom,
 ) = {
   let ((x, y), (sx, sy)) = resolve-pos(pos.pos(), ratios.monitor)
-  let (stroke-i, fill-i) = resolve-style(stroke, fill, stroke-inner, fill-inner)
+  let (_, fill-i) = resolve-style(stroke, fill, stroke-inner, fill-inner)
 
   let rt = cetz.draw.rect.with(
-    stroke: stroke,
-    fill: fill,
-  )
-  let crc = cetz.draw.circle.with(
     stroke: stroke,
     fill: fill,
   )
@@ -158,7 +153,9 @@
   /// Icon inner fill
   /// -> paint | auto
   fill-inner: auto,
-  /// Not implemented yet
+  /// Whether the icon should be flat or 3d.
+  ///
+  /// 3d is not implemented yet; this icon renders flat regardless.
   /// -> bool
   flat: true,
   /// Label
@@ -169,7 +166,6 @@
   label-pos: bottom,
 ) = {
   let ((x, y), (sx, sy)) = resolve-pos(pos.pos(), ratios.server)
-  let (stroke-i, fill-i) = resolve-style(stroke, fill, stroke-inner, fill-inner)
 
   let rt = cetz.draw.rect.with(
     stroke: stroke,

@@ -23,7 +23,9 @@
   /// Icon inner fill
   /// -> paint | auto
   fill-inner: auto,
-  /// Not implemented yet
+  /// Whether the icon should be flat or 3d.
+  ///
+  /// 3d is not implemented yet; this icon renders flat regardless.
   /// -> bool
   flat: true,
   /// Label
@@ -102,7 +104,9 @@
   /// Icon inner fill
   /// -> paint | auto
   fill-inner: auto,
-  /// Not implemented yet
+  /// Whether the icon should be flat or 3d.
+  ///
+  /// 3d is not implemented yet; this icon renders flat regardless.
   /// -> bool
   flat: true,
   /// Label
@@ -218,7 +222,9 @@
   /// Icon inner fill
   /// -> paint | auto
   fill-inner: auto,
-  /// Not implemented yet
+  /// Whether the icon should be flat or 3d.
+  ///
+  /// 3d is not implemented yet; this icon renders flat regardless.
   /// -> bool
   flat: true,
   /// Label

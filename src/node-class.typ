@@ -15,15 +15,13 @@
 #let node-class-router = (sx, sy, stroke, fill) => {
   let arrs = (sx * 0.65, sy * 0.4)
   let arr = arrow.with(stroke: stroke, fill: fill)
-
-  cetz.draw.rotate(45deg)
-  arr((sx / 2, 0), arrs)
-  cetz.draw.rotate(90deg)
-  arr((-sx / 2, 0), arrs)
-  cetz.draw.rotate(90deg)
-  arr((sx / 2, 0), arrs)
-  cetz.draw.rotate(90deg)
-  arr((-sx / 2, 0), arrs)
+  let rot = (angle, pos) => cetz.draw.group({
+    cetz.draw.rotate(angle)
+    arr(pos, arrs)
+  })
+  for i in range(4) {
+    rot(45deg + i * 90deg, (sx / 2, 0))
+  }
 }
 
 /// Switch node class
@@ -40,13 +38,14 @@
 #let node-class-switch = (sx, sy, stroke, fill) => {
   let arrs = (sx * 0.75, sy * 0.4)
   let arr = arrow.with(stroke: stroke, fill: fill)
-
-  arr((sx * 0.5, sy * 0.6), arrs)
-  arr((sx * 0.25, -sy * 0.2), arrs)
-  cetz.draw.rotate(180deg)
-  arr((sx * 0.5, sy * 0.6), arrs)
-  arr((sx * 0.25, -sy * 0.2), arrs)
-  cetz.draw.rotate(135deg)
+  let rot = (angle, pos) => cetz.draw.group({
+    cetz.draw.rotate(angle)
+    arr(pos, arrs)
+  })
+  rot(0deg, (sx * 0.5, sy * 0.6))
+  rot(0deg, (sx * 0.25, -sy * 0.2))
+  rot(180deg, (sx * 0.5, sy * 0.6))
+  rot(180deg, (sx * 0.25, -sy * 0.2))
 }
 
 /// Hub node class
@@ -102,21 +101,13 @@
     stroke: stroke,
     fill: fill,
   )
-  arr(arrp, arrs)
-  cetz.draw.rotate(45deg)
-  arr(arrp, arrs)
-  cetz.draw.rotate(45deg)
-  arr(arrp, arrs)
-  cetz.draw.rotate(45deg)
-  arr(arrp, arrs)
-  cetz.draw.rotate(45deg)
-  arr(arrp, arrs)
-  cetz.draw.rotate(45deg)
-  arr(arrp, arrs)
-  cetz.draw.rotate(45deg)
-  arr(arrp, arrs)
-  cetz.draw.rotate(45deg)
-  arr(arrp, arrs)
+  let rot = (angle, pos) => cetz.draw.group({
+    cetz.draw.rotate(angle)
+    arr(pos, arrs)
+  })
+  for i in range(8) {
+    rot(i * 45deg, arrp)
+  }
 }
 
 /// Access point node class
