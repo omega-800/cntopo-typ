@@ -241,6 +241,8 @@
     stroke-inner,
     fill-inner,
   )
+
+  // TODO: use cetz.draw.compound-path
   cetz.draw.group({
     cetz.draw.set-origin((x, y))
     cetz.draw.circle(
@@ -278,6 +280,81 @@
       stroke: stroke,
       fill: fill,
     )
+    draw-lbl(label, label-pos, sx, sy)
+  })
+}
+
+/// Certificate
+///
+/// ```example
+/// #cetz.canvas({
+///   cert()
+/// })
+/// ```
+#let cert(
+  /// The position (and size)
+  /// -> (x, y) | (x, y), (w, h)
+  ..pos,
+  /// Icon outer stroke
+  /// -> stroke
+  stroke: stroke-def,
+  /// Icon main fill
+  /// -> paint
+  fill: fill-def,
+  /// Icon inner stroke
+  /// -> stroke | auto
+  stroke-inner: auto,
+  /// Icon inner fill
+  /// -> paint | auto
+  fill-inner: auto,
+  /// Whether the icon should be flat or 3d.
+  ///
+  /// 3d is not implemented yet; this icon renders flat regardless.
+  /// -> bool
+  flat: true,
+  /// Label
+  /// -> str | content | none
+  label: none,
+  /// Label position
+  /// -> alignment
+  label-pos: bottom,
+) = {
+  let ((x, y), (sx, sy)) = resolve-pos(pos.pos(), (1, 1))
+  let (stroke-i, fill-i) = resolve-style(
+    stroke,
+    fill,
+    stroke-inner,
+    fill-inner,
+  )
+
+  // TODO: use cetz.draw.n-star + compound-path
+  cetz.draw.group({
+    cetz.draw.set-origin((x, y))
+    cetz.draw.line(
+      (-sx*.6, 0),
+      (-sx, -sy*.7),
+      (-sx*.6, -sy*.7),
+      (-sx*.4, -sy),
+      (sx*.1, 0),
+      stroke: stroke,
+      fill: fill,
+    )
+    cetz.draw.line(
+      (sx*.6, 0),
+      (sx, -sy*.7),
+      (sx*.6, -sy*.7),
+      (sx*.4, -sy),
+      (-sx*.1, 0),
+      stroke: stroke,
+      fill: fill,
+    )
+    cetz.draw.circle(
+      (0, sy/3),
+      radius: (sx *2/3, sy*2/3),
+      stroke: stroke,
+      fill: fill,
+    )
+    
     draw-lbl(label, label-pos, sx, sy)
   })
 }
